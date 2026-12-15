@@ -1,0 +1,69 @@
+# TurtleBot 4 零侵入代理故障注入场景配置
+# 链路：/scan -> fault_injector_node -> /scan_injected -> tb4_health_node
+#       /odom -> fault_injector_node -> /odom_injected -> tb4_health_node
+
+injectors:
+  - id: scan
+    type: scan
+    seed: 42
+    input_topic: /scan
+    output_topic: /scan_injected
+    qos_depth: 10
+
+  - id: odom
+    type: odom
+    seed: 42
+    input_topic: /odom
+    output_topic: /odom_injected
+    qos_depth: 10
+
+faults:
+  # 故障 1：/scan 完全断流（100% 丢包）
+  - id: scan_drop_all
+    injector_id: scan
+    active_on_startup: false
+    config:
+      drop_probability: 1.0
+
+  # 故障 2：/scan 降频 / 高丢包（80% 丢包）
+  - id: scan_drop_80
+    injector_id: scan
+    active_on_startup: false
+    config:
+      drop_probability: 0.8
+
+  # 故障 3：/scan 时间戳滞后（仿真时钟下延迟 1000 ms 再转发，保留旧 header.stamp）
+  - id: scan_delay_1s
+    injector_id: scan
+    active_on_startup: false
+    config:
+      delay_ms: 1000
+
+  # 故障 4：/scan 假在线全帧卡死在最小量程 0.164 m
+  - id: scan_stuck_min
+    injector_id: scan
+    active_on_startup: false
+    config:
+      sector_min_deg: -180.0
+      sector_max_deg: 180.0
+      sector_value: 0.164
+
+  # 故障 5：/odom 注入 NaN（pose.position.x / y 置为 quiet_NaN）
+  - id: odom_nan
+    injector_id: odom
+    active_on_startup: false
+    config:
+      inject_nan: 1.0
+
+  # 辅助：/odom 断流与延迟
+  - id: odom_drop_all
+    injector_id: odom
+    active_on_startup: false
+    config:
+      drop_probability: 1.0
+
+  - id: odom_delay_1s
+    injector_id: odom
+    active_on_startup: false
+    config:
+      delay_ms: 1000

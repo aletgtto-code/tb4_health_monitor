@@ -1,0 +1,34 @@
+tb4_health_node:
+  ros__parameters:
+    rate_window_sec: 1.0
+    # 1. 激光雷达（实测 ~49 Hz，安装旋转 +90°，车头对应 -90°）
+    scan.topic: "/scan"
+    scan.timeout_sec: 1.0
+    scan.stamp_delay_warn_sec: 0.5
+    scan.saturated_ratio_error: 0.80
+    scan.front_center_angle_deg: -90.0
+    scan.front_half_angle_deg: 15.0
+    scan.front_warn_distance_m: 0.50
+    scan.min_rate_hz: 25.0
+
+    # 2. 里程计（实测 ~46 Hz）
+    odom.topic: "/odom"
+    odom.timeout_sec: 1.0
+    odom.stamp_delay_warn_sec: 0.5
+    odom.max_linear_speed_mps: 2.0
+    odom.max_angular_speed_rps: 4.0
+    odom.min_rate_hz: 25.0
+
+    # 3. 电池（实测极低频 <0.2 Hz，必须单独配宽松超时；percentage 为 0.0~1.0）
+    battery.topic: "/battery_state"
+    battery.timeout_sec: 20.0
+    battery.stamp_delay_warn_sec: 1.0
+    battery.warn_percentage: 0.20
+    battery.error_percentage: 0.05
+    battery.warn_voltage: 15.0
+    battery.error_voltage: 13.0
+
+    # 4. 安全告警（实测 ~49 Hz）
+    hazard.topic: "/hazard_detection"
+    hazard.timeout_sec: 1.0
+    hazard.stamp_delay_warn_sec: 0.5

@@ -1,0 +1,19 @@
+analyzers:
+  ros__parameters:
+    path: TurtleBot4
+    perception:
+      type: diagnostic_aggregator/GenericAnalyzer
+      path: Perception
+      contains: ["Lidar Scan"]
+    odometry:
+      type: diagnostic_aggregator/GenericAnalyzer
+      path: Odometry
+      contains: ["Odometry"]
+    power:
+      type: diagnostic_aggregator/GenericAnalyzer
+      path: Power
+      contains: ["Battery"]
+    safety:
+      type: diagnostic_aggregator/GenericAnalyzer
+      path: Safety
+      contains: ["Safety Hazards"]
