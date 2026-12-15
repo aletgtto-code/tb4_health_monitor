@@ -4,7 +4,7 @@
   <name>tb4_health_monitor</name>
   <version>0.2.0</version>
   <description>ROS 2 Humble C++ multi-sensor health diagnostics and automated fault-injection verification suite for TurtleBot 4.</description>
-  <maintainer email="anguangxu@users.noreply.github.com">Guangxu An</maintainer>
+  <maintainer email="aletgtto@gmail.com">Guangxu An</maintainer>
   <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
